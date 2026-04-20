@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Mem — Memory Viewer</title>
+  <meta name="description" content="Browse and search your persistent coding memory from Antigravity IDE sessions">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="header-logo">🧠</div>
+        <div>
+          <div class="header-title">Antigravity Mem</div>
+          <div class="header-subtitle">Persistent Memory Viewer</div>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-view="stream" onclick="switchView('stream')">
+          ⚡ Stream
+        </button>
+        <button class="nav-btn" data-view="search" onclick="switchView('search')">
+          🔍 Search
+        </button>
+        <button class="nav-btn" data-view="sessions" onclick="switchView('sessions')">
+          💬 Sessions
+        </button>
+      </nav>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-card">
+        <div class="stat-value" id="statObservations">—</div>
+        <div class="stat-label">Observations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statSessions">—</div>
+        <div class="stat-label">Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statProjects">—</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statSize">—</div>
+        <div class="stat-label">DB Size</div>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Search memory... (e.g., CORS bug, copilot thread, date picker)"
+          onkeydown="if(event.key==='Enter') performSearch()"
+        >
+        <div class="search-filters">
+          <button class="filter-btn" data-type="" onclick="toggleFilter(this, '')">All</button>
+          <button class="filter-btn" data-type="walkthrough" onclick="toggleFilter(this, 'walkthrough')">📝 Walkthrough</button>
+          <button class="filter-btn" data-type="bug_fix" onclick="toggleFilter(this, 'bug_fix')">🐛 Bug Fix</button>
+          <button class="filter-btn" data-type="plan" onclick="toggleFilter(this, 'plan')">📋 Plan</button>
+          <button class="filter-btn" data-type="decision" onclick="toggleFilter(this, 'decision')">🎯 Decision</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Area -->
+    <div id="contentArea">
+      <div class="loading" id="loadingIndicator">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detailModal" style="display:none" onclick="if(event.target===this) closeModal()">
+      <div class="modal-content" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

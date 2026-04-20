@@ -1,0 +1,56 @@
+{
+  "name": "antigravity-mem",
+  "version": "1.0.0",
+  "description": "Persistent memory compression system for Antigravity IDE — preserve context across sessions",
+  "type": "module",
+  "bin": {
+    "antigravity-mem": "./dist/cli/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/cli/index.ts serve",
+    "build": "tsc",
+    "start": "node dist/cli/index.js serve",
+    "scan": "tsx src/cli/index.ts scan",
+    "serve": "tsx src/cli/index.ts serve",
+    "search": "tsx src/cli/index.ts search",
+    "status": "tsx src/cli/index.ts status",
+    "install-mcp": "tsx src/cli/index.ts install"
+  },
+  "keywords": [
+    "antigravity",
+    "memory",
+    "compression",
+    "mcp",
+    "ai-coding",
+    "context",
+    "persistent-memory"
+  ],
+  "author": "Adrián Roldós <61445551+aroldos91@users.noreply.github.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/aroldos91/antigravity-mem#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aroldos91/antigravity-mem.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aroldos91/antigravity-mem/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "chokidar": "^4.0.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "sql.js": "^1.14.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
